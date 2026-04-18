@@ -1,20 +1,22 @@
 ---
-name: Artwork request
-about: Raise an artwork request
-title: "[ ART REQUEST ] - "
+name: Imágenes traducidas
+about: Imágenes con texto en inglés que habría que traducir
+title: "[ IMAGEN ] - "
 labels: Artwork
 assignees: ''
 
 ---
 
-# Context:
-[brief background as to why the art is required]
+> El arte nuevo para el mod se pide en el [repositorio oficial](https://github.com/Just-Natsuki-Team/NatsukiModDev/issues/new/choose).
 
-## Assets needed:
-[describe the assets needed as clearly and detailed as possible]
+# Contexto:
+[dónde aparece la imagen dentro del juego]
 
-## Caveats:
-[are there any concerns that might impact how many assets are needed, or edits to assets later?]
+## Imagen:
+[adjunta una captura e indica el archivo, si lo sabes]
 
-## Notes:
-[Any additional information]
+## Texto propuesto:
+[cómo debería quedar en español]
+
+## Notas:
+[cualquier información adicional]

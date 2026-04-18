@@ -1,17 +1,22 @@
 ---
-name: Report bug
-about: Report a bug for this project - only one bug per issue raised, please
-title: "[ BUG REPORT ] - "
+name: Reportar un error
+about: Error de la traducción. Solo un error por issue, por favor
+title: "[ ERROR ] - "
 labels: Bug
 assignees: ''
 
 ---
 
-# Overview:
-[brief description of the bug, and the impact created]
+> Este repositorio es la traducción al español. Si el error también ocurre en el mod en inglés, repórtalo en el [repositorio oficial](https://github.com/Just-Natsuki-Team/NatsukiModDev/issues/new/choose).
 
-## Replication steps:
-[please describe with as much detail as possible how to *consistently* recreate the bug]
+# Descripción:
+[qué está mal y cómo afecta: diálogo sin traducir, falta de ortografía, texto cortado, fallo del juego...]
 
-## Additional information:
-[any other information you think is relevant - I.E operating system, date and so on]
+## Pasos para reproducirlo:
+[explica con el mayor detalle posible cómo provocar el error *siempre*]
+
+## Capturas o texto exacto:
+[adjunta una captura o copia la frase tal como aparece]
+
+## Información adicional:
+[sistema operativo, versión del mod y de la traducción, fecha, etc.]

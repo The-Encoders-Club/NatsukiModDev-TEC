@@ -1,20 +1,19 @@
 ---
-name: Feature request
-about: Suggest an idea for this project - only one idea per issue raised, please
-title: "[ FEATURE REQUEST ] - "
+name: Sugerencia para la traducción
+about: Propón una mejora. Solo una idea por issue, por favor
+title: "[ SUGERENCIA ] - "
 labels: Potential Feature Addition
 assignees: ''
 
 ---
 
-# Overview:
-[brief description of what this aims to achieve]
+> Las ideas para el mod (temas nuevos, juegos, funciones) van en el [repositorio oficial](https://github.com/Just-Natsuki-Team/NatsukiModDev/issues/new/choose).
 
-## Must haves:
-[features that you deem essential for this issue]
+# Descripción:
+[qué quieres mejorar de la traducción]
 
-## Could haves:
-[features that you deem would be good, but not essential, for this issue]
+## ¿Qué problema resuelve?
+[por ejemplo: un término que se repite de distinta forma, una expresión que no se entiende...]
 
-## Is this feature request related to a problem? Please describe.
-[A clear and concise description of what the problem is. Ex. I'm always frustrated when...]
+## Tu propuesta:
+[el texto o el cambio que propones]
