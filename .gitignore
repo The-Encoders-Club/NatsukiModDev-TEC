@@ -1,3 +1,75 @@
-game/dev/*
-game/saves/*
-game/*.rpyc
+# Backups and temporary files
+*~
+*.bak
+*.swp
+.DS_Store
+zzzz*
+
+# Compiled Ren'Py and Python files
+*.rpyc
+*.rpymc
+*.rpyb
+*.pyc
+game/cache/
+# Libraries bundled with the mod: their .pyc files are tracked
+!game/python-packages/**/*.pyc
+
+# Logs
+log/
+log.txt
+errors.txt
+traceback.txt
+firstrun
+
+# Saves and player data
+game/saves/
+persistent
+old_persistent.txt
+merged_persistent.txt
+
+# Development folder
+game/dev/
+
+# Player custom content
+custom_music/
+custom_outfits/
+custom_wearables/
+characters/
+
+# DDLC base game (never committed)
+*.rpa
+*.chr
+DDLC.exe
+DDLC.py
+DDLC.sh
+COPYRIGHT.txt
+IPGuidelines.md
+renpy/
+game/bgm/
+game/sfx/
+game/images/
+game/gui/
+game/cgs.rpy
+game/console.rpy
+game/effects.rpy
+game/glitchtext.rpy
+game/poems.rpy
+game/poems_special.rpy
+game/script-poemgame.rpy
+game/transforms.rpy
+game/hxppy thxughts.png
+game/CAN YOU HEAR ME.txt
+game/iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii.txt
+game/poemwords.txt
+
+# Builds and updater
+*-dists/
+update/
+
+# Signing keys
+*.keystore
+
+# Editor and environment
+.vscode/
+*.code-workspace
+venv/
