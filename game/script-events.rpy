@@ -2557,7 +2557,7 @@ label event_house_of_cards:
         n 3ccsajlsbr "Well?{w=0.75}{nw}"
         extend 3cllbglsbr " Get started already,{w=0.2} [player].{w=0.75}{nw}"
         extend 4fsqsslsbr " After {i}that{/i} much of a screw up?"
-        $ time_of_day = "today" if jn_is_day() else "tonight"
+        $ time_of_day = renpy.translation.translate_string("today") if jn_is_day() else renpy.translation.translate_string("tonight")
         n 3fcsbglsbr "Y-{w=0.2}you better {i}believe{/i} you're giving me the royal treatment [time_of_day]!"
         n 3fsqsmlsbr "Ehehe."
 
@@ -3141,7 +3141,7 @@ label event_change_of_atmosphere:
 
     n "..."
     n "Come on..."
-    $ time_of_day = "day" if jn_is_day() else "night"
+    $ time_of_day = renpy.translation.translate_string("day") if jn_is_day() else renpy.translation.translate_string("night")
     n "Where did they leave that stupid bucket?{w=0.75} I {i}know{/i} they had one in here!\n{w=0.75}I had to stand outside with it enough times..." 
     play audio drip_a
     n "Could this [time_of_day] {i}possibly{/i} get any worse-{nw}"
@@ -3333,7 +3333,7 @@ label event_change_of_atmosphere:
     extend 7fchbg " Now {i}that's{/i} what I'm talking about!{w=0.75}{nw}"
     extend 4fnmgsedz " Some actual freaking music for once!"
     n 3fcsbgsbl "A-{w=0.2}and speaking of changing tunes..."
-    $ time_of_day = "today" if jn_is_day() else "tonight"
+    $ time_of_day = renpy.translation.translate_string("today") if jn_is_day() else renpy.translation.translate_string("tonight")
 
     if Natsuki.isAffectionate(higher=True):
         n 7fsqbgl "How about we {i}finally{/i} start [time_of_day] on the right track too now,{w=0.2} huh?\n{w=0.75}{nw}"
@@ -4445,7 +4445,7 @@ label holiday_halloween:
             extend 2fchblleaf " you big [chosen_tease]!"
 
         elif Natsuki.isAffectionate(higher=True):
-            $ random_tease = random.choice(["dork", "dope"])
+            $ random_tease = renpy.substitute(random.choice(["dork", "dope"]))
             n 3fchbgl "Now let's get spooky already,{w=0.2} you [random_tease]!"
 
         else:

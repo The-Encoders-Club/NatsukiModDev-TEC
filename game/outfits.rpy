@@ -2262,7 +2262,7 @@ label outfits_wear_outfit:
             outfit_list=jn_outfits.getAllOutfits(),
             unlocked=True)
         outfit_options = [(jn_utils.escapeRenpySubstitutionString(outfit.display_name), outfit) for outfit in available_outfits]
-        outfit_options.sort(key = lambda option: (not option[1].is_jn_outfit, option[1].display_name))
+        outfit_options.sort(key = lambda option: (not option[1].is_jn_outfit, jn_utils.getSortKey(option[1].display_name)))
         outfit_options.insert(0, ("You pick!", "random"))
 
     $ outfit_confirmed = False
@@ -2277,7 +2277,7 @@ label outfits_wear_outfit:
                 n 2fchsmesm "Pffff-!"
                 n 2tsqss "Really,{w=0.2} [player]?{w=0.75}{nw}"
                 extend 4fsgbg " Do your eyes need checking or something?"
-                $ chosen_descriptor = "you {0}".format(jn_utils.getRandomTeaseName()) if Natsuki.isAffectionate(higher=True) else player
+                $ chosen_descriptor = renpy.translation.translate_string("you {0}").format(jn_utils.getRandomTeaseName()) if Natsuki.isAffectionate(higher=True) else player
                 n 4fchgn "I'm already wearing that,{w=0.2} [chosen_descriptor]!{w=0.75}{nw}"
                 extend 3fsqbg " At least pick {i}something{/i} different!"
                 
@@ -2477,7 +2477,7 @@ label outfits_remove_outfit:
     ):
         # No outfits, no point proceeding
         n 1tnmbo "Huh?{w=0.5}{nw}"
-        $ chosen_tease = jn_utils.getRandomTease() if Natsuki.isEnamored(higher=True) else "dummy"
+        $ chosen_tease = jn_utils.getRandomTease() if Natsuki.isEnamored(higher=True) else renpy.translation.translate_string("dummy")
         extend 1fchbg " I don't {i}have{/i} any outfit ideas from you to forget about,{w=0.2} [chosen_tease]!"
 
         jump ch30_loop
@@ -2495,7 +2495,7 @@ label outfits_remove_outfit:
             unlocked=True,
             is_jn_outfit=False)
 
-        removable_outfits.sort(key = lambda option: option.display_name)
+        removable_outfits.sort(key = lambda option: jn_utils.getSortKey(option.display_name))
 
         for outfit in removable_outfits:
             options.append((jn_utils.escapeRenpySubstitutionString(outfit.display_name), outfit))
@@ -2560,7 +2560,7 @@ label outfits_create_select_headgear:
     python:
         unlocked_wearables = jn_outfits.JNWearable.filterWearables(wearable_list=jn_outfits.getAllWearables(), unlocked=True, wearable_type=jn_outfits.JNHeadgear)
         wearable_options = [(jn_utils.escapeRenpySubstitutionString(wearable.display_name), wearable) for wearable in unlocked_wearables]
-        wearable_options.sort(key = lambda option: (not option[1].is_jn_wearable, option[1].display_name))
+        wearable_options.sort(key = lambda option: (not option[1].is_jn_wearable, jn_utils.getSortKey(option[1].display_name)))
         wearable_options.insert(0, ("No headgear", "none"))
 
     call screen scrollable_choice_menu(items=wearable_options, last_item=("Nevermind.", None), menu_caption="Choose a headgear item...")
@@ -2580,7 +2580,7 @@ label outfits_create_select_hairstyle:
     python:
         unlocked_wearables = jn_outfits.JNWearable.filterWearables(wearable_list=jn_outfits.getAllWearables(), unlocked=True, wearable_type=jn_outfits.JNHairstyle)
         wearable_options = [(jn_utils.escapeRenpySubstitutionString(wearable.display_name), wearable) for wearable in unlocked_wearables]
-        wearable_options.sort(key = lambda option: (option[1].is_jn_wearable, option[1].display_name))
+        wearable_options.sort(key = lambda option: (option[1].is_jn_wearable, jn_utils.getSortKey(option[1].display_name)))
 
     call screen scrollable_choice_menu(items=wearable_options, last_item=("Nevermind.", None), menu_caption="Choose a hairstyle...")
 
@@ -2598,7 +2598,7 @@ label outfits_create_select_eyewear:
     python:
         unlocked_wearables = jn_outfits.JNWearable.filterWearables(wearable_list=jn_outfits.getAllWearables(), unlocked=True, wearable_type=jn_outfits.JNEyewear)
         wearable_options = [(jn_utils.escapeRenpySubstitutionString(wearable.display_name), wearable) for wearable in unlocked_wearables]
-        wearable_options.sort(key = lambda option: (not option[1].is_jn_wearable, option[1].display_name))
+        wearable_options.sort(key = lambda option: (not option[1].is_jn_wearable, jn_utils.getSortKey(option[1].display_name)))
         wearable_options.insert(0, ("No eyewear", "none"))
 
     call screen scrollable_choice_menu(items=wearable_options, last_item=("Nevermind.", None), menu_caption="Choose an eyewear item...")
@@ -2617,7 +2617,7 @@ label outfits_create_select_accessory:
     python:
         unlocked_wearables = jn_outfits.JNWearable.filterWearables(wearable_list=jn_outfits.getAllWearables(), unlocked=True, wearable_type=jn_outfits.JNAccessory)
         wearable_options = [(jn_utils.escapeRenpySubstitutionString(wearable.display_name), wearable) for wearable in unlocked_wearables]
-        wearable_options.sort(key = lambda option: (not option[1].is_jn_wearable, option[1].display_name))
+        wearable_options.sort(key = lambda option: (not option[1].is_jn_wearable, jn_utils.getSortKey(option[1].display_name)))
         wearable_options.insert(0, ("No accessory", "none"))
 
     call screen scrollable_choice_menu(items=wearable_options, last_item=("Nevermind.", None), menu_caption="Choose an accessory...")
@@ -2637,7 +2637,7 @@ label outfits_create_select_necklace:
     python:
         unlocked_wearables = jn_outfits.JNWearable.filterWearables(wearable_list=jn_outfits.getAllWearables(), unlocked=True, wearable_type=jn_outfits.JNNecklace)
         wearable_options = [(jn_utils.escapeRenpySubstitutionString(wearable.display_name), wearable) for wearable in unlocked_wearables]
-        wearable_options.sort(key = lambda option: (not option[1].is_jn_wearable, option[1].display_name))
+        wearable_options.sort(key = lambda option: (not option[1].is_jn_wearable, jn_utils.getSortKey(option[1].display_name)))
         wearable_options.insert(0, ("No necklace", "none"))
 
     call screen scrollable_choice_menu(items=wearable_options, last_item=("Nevermind.", None), menu_caption="Choose a necklace...")
@@ -2657,7 +2657,7 @@ label outfits_create_select_clothes:
     python:
         unlocked_wearables = jn_outfits.JNWearable.filterWearables(wearable_list=jn_outfits.getAllWearables(), unlocked=True, wearable_type=jn_outfits.JNClothes)
         wearable_options = [(jn_utils.escapeRenpySubstitutionString(wearable.display_name), wearable) for wearable in unlocked_wearables]
-        wearable_options.sort(key = lambda option: (not option[1].is_jn_wearable, option[1].display_name))
+        wearable_options.sort(key = lambda option: (not option[1].is_jn_wearable, jn_utils.getSortKey(option[1].display_name)))
 
     call screen scrollable_choice_menu(items=wearable_options, last_item=("Nevermind.", None), menu_caption="Choose a clothing item...")
 
@@ -2679,7 +2679,7 @@ label outfits_create_select_facewear:
     python:
         unlocked_wearables = jn_outfits.JNWearable.filterWearables(wearable_list=jn_outfits.getAllWearables(), unlocked=True, wearable_type=jn_outfits.JNFacewear)
         wearable_options = [(jn_utils.escapeRenpySubstitutionString(wearable.display_name), wearable) for wearable in unlocked_wearables]
-        wearable_options.sort(key = lambda option: (not option[1].is_jn_wearable, option[1].display_name))
+        wearable_options.sort(key = lambda option: (not option[1].is_jn_wearable, jn_utils.getSortKey(option[1].display_name)))
         wearable_options.insert(0, ("No facewear", "none"))
 
     call screen scrollable_choice_menu(items=wearable_options, last_item=("Nevermind.", None), menu_caption="Choose a facewear item...")
@@ -2699,7 +2699,7 @@ label outfits_create_select_back:
     python:
         unlocked_wearables = jn_outfits.JNWearable.filterWearables(wearable_list=jn_outfits.getAllWearables(), unlocked=True, wearable_type=jn_outfits.JNBack)
         wearable_options = [(jn_utils.escapeRenpySubstitutionString(wearable.display_name), wearable) for wearable in unlocked_wearables]
-        wearable_options.sort(key = lambda option: (not option[1].is_jn_wearable, option[1].display_name))
+        wearable_options.sort(key = lambda option: (not option[1].is_jn_wearable, jn_utils.getSortKey(option[1].display_name)))
         wearable_options.insert(0, ("No back", "none"))
 
     call screen scrollable_choice_menu(items=wearable_options, last_item=("Nevermind.", None), menu_caption="Choose a back item...")
@@ -2727,7 +2727,7 @@ label outfits_create_copy:
             unlocked=True,
             is_jn_outfit=False)
 
-        available_outfits.sort(key = lambda option: option.display_name)
+        available_outfits.sort(key = lambda option: jn_utils.getSortKey(option.display_name))
 
         for outfit in available_outfits:
             options.append((jn_utils.escapeRenpySubstitutionString(outfit.display_name), outfit))
@@ -2932,7 +2932,7 @@ label outfits_create_save:
                         n 2nsqaj "Wow.{w=0.75}{nw}"
                         extend 2tsqfl " Really,{w=0.2} [player]?{w=0.75}{nw}"
                         extend 4fsqbg " Did you seriously forget already?"
-                        $ chosen_descriptor = "you {0}".format(jn_utils.getRandomTeaseName()) if Natsuki.isAffectionate(higher=True) else player
+                        $ chosen_descriptor = renpy.translation.translate_string("you {0}").format(jn_utils.getRandomTeaseName()) if Natsuki.isAffectionate(higher=True) else player
                         n 6fcsbg "I already {i}have{/i} an outfit called that,{w=0.5}{nw}" 
                         extend 3fchgn " [chosen_descriptor]!"
                         n 3clrbg "Jeez...{w=1}{nw}"

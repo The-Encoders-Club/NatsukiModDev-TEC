@@ -821,10 +821,10 @@ screen snap_ui():
     add jn_snap._getCurrentTurnIndicator() anchor(0,0) pos(675, 250)
 
     # Game information
-    text "Cards down: {0}".format(len(jn_snap._cards_on_table)) size 32 xpos 1000 ypos 50 style "categorized_menu_button"
-    text "Your hand: {0}".format(len(jn_snap._player_hand)) size 22 xpos 750 ypos 125 style "categorized_menu_button"
-    text "[n_name]'s hand: {0}".format(len(jn_snap._natsuki_hand)) size 22 xpos 750 ypos 195 style "categorized_menu_button"
-    text "Turn: {0}".format(jn_snap._getCurrentTurnLabel()) size 22 xpos 750 ypos 265 style "categorized_menu_button"
+    text renpy.translation.translate_string("Cards down: {0}").format(len(jn_snap._cards_on_table)) size 32 xpos 1000 ypos 50 style "categorized_menu_button"
+    text renpy.translation.translate_string("Your hand: {0}").format(len(jn_snap._player_hand)) size 22 xpos 750 ypos 125 style "categorized_menu_button"
+    text renpy.translation.translate_string("[n_name]'s hand: {0}").format(len(jn_snap._natsuki_hand)) size 22 xpos 750 ypos 195 style "categorized_menu_button"
+    text renpy.translation.translate_string("Turn: {0}").format(renpy.translation.translate_string(jn_snap._getCurrentTurnLabel())) size 22 xpos 750 ypos 265 style "categorized_menu_button"
 
     # Options
     style_prefix "hkb"
@@ -843,7 +843,7 @@ screen snap_ui():
         ]
 
         # Place card, but only selectable if player's turn, and both players are still capable of playing
-        textbutton _("Place"):
+        textbutton _("Place{#snap}"):
             style "hkbd_option"
             action [
                 Function(jn_snap._placeCard, True),

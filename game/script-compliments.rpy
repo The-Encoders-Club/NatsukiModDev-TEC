@@ -42,7 +42,7 @@ label player_compliments_start:
             (_compliment.prompt, _compliment.label)
             for _compliment in jn_compliments.getAllCompliments()
         ]
-        compliment_menu_items.sort()
+        compliment_menu_items.sort(key = lambda option: jn_utils.getSortKey(option[0]))
 
     call screen scrollable_choice_menu(compliment_menu_items, ("Go back", None), 400, "mod_assets/icons/compliments.png")
 
@@ -711,7 +711,7 @@ label compliment_thoughtful:
             extend 3fchbglsbl " don't worry about it!{w=0.75}{nw}"
             extend 3fcssmlesisbl " It's totally fine."
             n 1fllbol "Besides,{w=0.75}{nw}"
-            $ friend_type = "girlfriend" if Natsuki.isLove(higher=True) else "friend"
+            $ friend_type = renpy.translation.translate_string("girlfriend") if Natsuki.isLove(higher=True) else renpy.translation.translate_string("friend")
             extend 2fcseml " what kind of [friend_type] would I be if I {i}wasn't{/i} at least trying to be thoughtful?"
             n 2fsrbglsbr "P-{w=0.2}plus it looks like you're trying just as much anyway!"
             n 4tsrbolsbr "..."

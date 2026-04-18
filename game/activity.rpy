@@ -259,7 +259,7 @@ init python in jn_activity:
     ))
     ACTIVITY_MANAGER.registerActivity(JNPlayerActivity(
         activity_type=JNActivities.github_jn,
-        window_name_regex="(just-natsuki-team/natsukimoddev)",
+        window_name_regex="(just-natsuki-team/natsukimoddev|the-encoders-club/natsukimoddev-tec)",
         notify_text=[
             "Hey! I know this place!",
             "I knew you'd help me out! Ehehe.",

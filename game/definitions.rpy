@@ -575,7 +575,7 @@ init -3 python:
 
         for topic in additional_topics:
             menu_items.append(topic)
-        return menu_items.sort()
+        return menu_items.sort(key = lambda option: jn_utils.getSortKey(option[0]))
 
     def menu_dict(menu_topics):
         """
@@ -595,7 +595,7 @@ init -3 python:
             for category in topic.category:
                 if category not in topic_categories:
                     topic_categories.append(category)
-        topic_categories.sort()
+        topic_categories.sort(key = jn_utils.getSortKey)
 
         # Set up an ordered dictionaty, this will retain the order of what we return for the menu items
         ordered_menu_items = OrderedDict()
@@ -1077,6 +1077,8 @@ init 10 python in jn_globals:
 #Stuff that's really early, which should be usable basically anywhere
 init -999 python in jn_utils:
     import datetime
+    import re
+    import unicodedata
     import easter
     from Enum import Enum
     import hashlib
@@ -1087,6 +1089,25 @@ init -999 python in jn_utils:
     import uuid
     import pprint
     import pygame
+
+    def getSortKey(text):
+        """
+        Returns the key used to sort menu options by their text.
+        In Spanish, options are sorted by how they read on screen: translated, ignoring text tags, accents, case and inverted punctuation.
+        In any other language, the text is returned as-is.
+        """
+        if renpy.game.preferences.language != "spanish":
+            return text
+
+        translated = renpy.translation.translate_string(text)
+        if not isinstance(translated, unicode):
+            translated = translated.decode("utf-8")
+
+        decomposed = unicodedata.normalize("NFD", re.sub(u"\\{[^}]*\\}", u"", translated).lower())
+        return u"".join(
+            character for character in decomposed
+            if not unicodedata.combining(character) and character not in u"\xbf\xa1"
+        )
 
     #Make log folder if not exist
     _logdir = os.path.join(renpy.config.basedir, "log")
@@ -1407,28 +1428,28 @@ init -100 python in jn_utils:
         minutes_in_session = get_current_session_length().total_seconds() / 60
 
         if minutes_in_session <= 1:
-            return "like a minute"
+            return renpy.translation.translate_string("like a minute")
 
         elif minutes_in_session <= 3:
-            return "a couple of minutes"
+            return renpy.translation.translate_string("a couple of minutes")
 
         elif minutes_in_session > 3 and minutes_in_session <= 5:
-            return "like five minutes"
+            return renpy.translation.translate_string("like five minutes")
 
         elif minutes_in_session > 5 and minutes_in_session <= 10:
-            return "around ten minutes"
+            return renpy.translation.translate_string("around ten minutes")
 
         elif minutes_in_session > 10 and minutes_in_session <= 15:
-            return "around fifteen minutes"
+            return renpy.translation.translate_string("around fifteen minutes")
 
         elif minutes_in_session > 15 and minutes_in_session <= 20:
-            return "around twenty minutes"
+            return renpy.translation.translate_string("around twenty minutes")
 
         elif minutes_in_session <= 30:
-            return "about half an hour"
+            return renpy.translation.translate_string("about half an hour")
 
         else:
-            return "a while"
+            return renpy.translation.translate_string("a while")
 
     def getMinutesSinceLastVisit():
         """
@@ -1803,7 +1824,7 @@ init -100 python in jn_utils:
         Returns a random tease from Natsuki for the player from the list.
         Natsuki may use these at higher levels of affinity to tease her player with.
         """
-        return random.choice([
+        return renpy.substitute(random.choice([
             "dummy",
             "you big dummy",
             "silly",
@@ -1818,27 +1839,27 @@ init -100 python in jn_utils:
             "you big dork",
             "you big goof",
             "you big dope"
-        ])
+        ]))
 
     def getRandomTeaseName():
         """
         Returns a random tease from Natsuki, avoiding any assignment of the term I.E "you" or descriptions I.E "silly".
         Natsuki may use these at higher levels of affinity to tease her player with.
         """
-        return random.choice([
+        return renpy.substitute(random.choice([
             "dummy",
             "dork",
             "goof",
             "donut",
             "dope"
-        ])
+        ]))
 
     def getRandomEndearment():
         """
         Returns a random endearment from Natsuki for the player from the list.
         Natsuki may use these at the highest levels of affinity to refer to her player - she isn't that lovey-dovey, so use sparingly!
         """
-        return random.choice([
+        return renpy.substitute(random.choice([
             "babe",
             "darling",
             "dummy",
@@ -1846,35 +1867,35 @@ init -100 python in jn_utils:
             "my love",
             "sweetheart",
             "sweetie"
-        ])
+        ]))
 
     def getRandomDescriptor():
         """
         Returns a random positive descriptor from Natsuki for the player from the list.
         Natsuki may use these at the highest levels of affinity to describe her player when she is being sentimental.
         """
-        return random.choice([
+        return renpy.substitute(random.choice([
             "amazing",
             "awesome",
             "really awesome",
             "really great",
             "so sweet",
             "the best"
-        ])
+        ]))
 
     def getRandomInsult():
         """
         Returns a random insult from Natsuki for the player from the list.
         Natsuki may use these at the lowest levels of affinity to insult her player with.
         """
-        return random.choice([
+        return renpy.substitute(random.choice([
             "jerk",
             "idiot",
             "moron",
             "stupid",
             "loser",
             "you ass"
-        ])
+        ]))
 
     def getRandomHappyEmoticon():
         """

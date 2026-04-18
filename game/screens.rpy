@@ -74,7 +74,7 @@ screen hotkeys():
                             xoffset 20                
                             spacing 10
 
-                            text _("Place")
+                            text _("Place{#snap}")
                             text _("1")
 
                             text _("Snap!")
@@ -203,7 +203,7 @@ screen categorized_menu(menu_items, category_pane_space, option_list_space, cate
 
                     for button_name in menu_items.keys():
                         $ has_unseen = len(Topic.filter_topics(topic_list=menu_items.get(button_name), nat_says=False, is_seen=False)) > 0
-                        $ display_text = "{i}[button_name]{/i}" if has_unseen else button_name
+                        $ display_text = "{i}[button_name!t]{/i}" if has_unseen else button_name
 
                         textbutton display_text:
                             style "categorized_menu_button"
@@ -251,7 +251,7 @@ screen categorized_menu(menu_items, category_pane_space, option_list_space, cate
                         null height 20
 
                         for _topic in menu_items.get(selected_category):
-                            $ display_text = _topic.prompt if (_topic.shown_count > 0 or _topic.nat_says) else "{i}[_topic.prompt]{/i}"
+                            $ display_text = _topic.prompt if (_topic.shown_count > 0 or _topic.nat_says) else "{i}[_topic.prompt!t]{/i}"
 
                             #NOTE: This should be preprocessed such that Topics without prompts aren't passed into this menu
                             textbutton display_text:
@@ -277,7 +277,7 @@ screen scrollable_choice_menu(items, last_item=None, option_width=560, icon_path
         $ option_width = 560
 
     if menu_caption:
-        text "[menu_caption]" style "hkbd_label" pos(1280 - (40 + option_width), 20)
+        text "[menu_caption!t]" style "hkbd_label" pos(1280 - (40 + option_width), 20)
 
     $ scrollable_start_y = 60 if menu_caption else 40
 
@@ -1365,7 +1365,7 @@ screen preferences():
 
                     vbox:
 
-                        label _("Random chatter: {0}".format(jn_preferences.random_topic_frequency.getRandomTopicFrequencyDescription()))
+                        label renpy.translation.translate_string("Random chatter: {0}").format(jn_preferences.random_topic_frequency.getRandomTopicFrequencyDescription())
 
                         bar value FieldValue(
                             object=persistent,
@@ -1383,22 +1383,22 @@ screen preferences():
 
                         bar value Preference("auto-forward time")
 
-                        label _("Sunrise: {0}AM".format(jn_locations.getHourFromSunriseSunsetValue(persistent._jn_sunrise_setting)))
+                        label renpy.translation.translate_string("Sunrise: {0}AM").format(jn_locations.getHourFromSunriseSunsetValue(persistent._jn_sunrise_setting))
                         bar value FieldValue(persistent, "_jn_sunrise_setting", range=6, max_is_zero=False, style="slider")
 
-                        label _("Sunset: {0}PM".format(jn_locations.getHourFromSunriseSunsetValue(persistent._jn_sunset_setting)))
+                        label renpy.translation.translate_string("Sunset: {0}PM").format(jn_locations.getHourFromSunriseSunsetValue(persistent._jn_sunset_setting))
                         bar value FieldValue(persistent, "_jn_sunset_setting", range=6, max_is_zero=False, style="slider")
 
                     vbox:
                         if config.has_music:
-                            label _("Music Volume: {0}%".format(int(preferences.get_volume("music") * 100)))
+                            label renpy.translation.translate_string("Music Volume: {0}%").format(int(preferences.get_volume("music") * 100))
 
                             hbox:
                                 bar value Preference("music volume")
 
                         if config.has_sound:
 
-                            label _("Sound Volume: {0}%".format(int(preferences.get_volume("sfx") * 100)))
+                            label renpy.translation.translate_string("Sound Volume: {0}%").format(int(preferences.get_volume("sfx") * 100))
 
                             hbox:
                                 bar value Preference("sound volume")
@@ -1901,9 +1901,9 @@ style notify_text:
     
 screen problem(message):
     zorder 100
-    text "[message]" size 30 xalign 0.5 ypos 40 text_align 0.5 xysize (None, None) color "#FF0000" outlines [(2, "#000000d2", 0, 0)]
+    text "[message!t]" size 30 xalign 0.5 ypos 40 text_align 0.5 xysize (None, None) color "#FF0000" outlines [(2, "#000000d2", 0, 0)]
 
 init:
     screen warn(message):
         zorder 100
-        text "[message]" size 20 xpos 10 ypos 10 text_align 0 xysize (None, None) color "#FF3333" outlines [(2, "#000000d2", 0, 0)]
+        text "[message!t]" size 20 xpos 10 ypos 10 text_align 0 xysize (None, None) color "#FF3333" outlines [(2, "#000000d2", 0, 0)]

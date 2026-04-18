@@ -258,10 +258,10 @@ label talk_did_you_have_pets:
         show natsuki option_wait_curious
 
     $ player_has_pet = persistent._jn_player_pet is not None
-    $ prompt = "Do you have any pets,{w=0.2} or...?" if not player_has_pet else "Did you just get another pet,{w=0.2} or...?"
-    $ response_yes = "Yes, I do." if not player_has_pet else "Yes, I did."
-    $ response_no = "No, I don't." if not player_has_pet else "No, I didn't."
-    $ response_gone = "I used to." if not player_has_pet else "I lost one."
+    $ prompt = renpy.translation.translate_string("Do you have any pets,{w=0.2} or...?") if not player_has_pet else renpy.translation.translate_string("Did you just get another pet,{w=0.2} or...?")
+    $ response_yes = renpy.translation.translate_string("Yes, I do.") if not player_has_pet else renpy.translation.translate_string("Yes, I did.")
+    $ response_no = renpy.translation.translate_string("No, I don't.") if not player_has_pet else renpy.translation.translate_string("No, I didn't.")
+    $ response_gone = renpy.translation.translate_string("I used to.") if not player_has_pet else renpy.translation.translate_string("I lost one.")
 
     menu:
         n "[prompt]"
@@ -301,7 +301,7 @@ label talk_did_you_have_pets:
                 ("Snakes", "snakes"),
                 ("Something else", "something_else")
             ]
-            $ pet_options.sort()
+            $ pet_options.sort(key = lambda option: jn_utils.getSortKey(option[0]))
             call screen scrollable_choice_menu(items=pet_options)
             $ persistent._jn_player_pet = _return
             show natsuki at jn_center
@@ -2864,14 +2864,14 @@ label talk_player_appearance:
         python:
             # Get the descriptor for the eye colour
             if persistent.jn_player_appearance_eye_colour == "Other":
-                eye_colour_descriptor = "calm"
+                eye_colour_descriptor = renpy.translation.translate_string("calm")
 
             else:
                 eye_colour_descriptor = persistent.jn_player_appearance_eye_colour.lower()
 
             # Get the descriptor for the hair colour
             if persistent.jn_player_appearance_hair_colour == "Other":
-                hair_colour_descriptor = "shiny"
+                hair_colour_descriptor = renpy.translation.translate_string("shiny")
 
             else:
                 hair_colour_descriptor = persistent.jn_player_appearance_hair_colour.lower()
@@ -7969,7 +7969,7 @@ label talk_thoughts_on_tea:
     extend 4nslss " I've gone on enough."
     n 1unmbo "What about you,{w=0.2} [player]?"
     show natsuki 4tsqss
-    $ menu_opening = "Drinking something else now?" if player_tea_coffee_preference_known else "What's your pick?"
+    $ menu_opening = renpy.translation.translate_string("Drinking something else now?") if player_tea_coffee_preference_known else renpy.translation.translate_string("What's your pick?")
 
     menu:
         n "[menu_opening]"
@@ -9275,7 +9275,7 @@ label talk_players_birthday_input:
     extend 3ullaj " So just to double check..."
     show natsuki 1tnmbo
 
-    $ birthday_formatted = "{0} {1}{2}".format(
+    $ birthday_formatted = renpy.translation.translate_string("{0} {1}{2}").format(
         jnGetMonthNameFromInt(persistent._jn_player_birthday_day_month[1]),
         persistent._jn_player_birthday_day_month[0],
         jn_utils.getNumberOrdinal(persistent._jn_player_birthday_day_month[0])
@@ -9439,7 +9439,7 @@ label talk_can_i_see_a_poem:
         for poem in jn_poems.JNPoem.filterPoems(jn_poems.getAllPoems(), unlocked=True):
             poem_options.append((poem.display_name, poem))
 
-        poem_options.sort(key = lambda option: option[0])
+        poem_options.sort(key = lambda option: jn_utils.getSortKey(option[0]))
 
     call screen scrollable_choice_menu(poem_options, ("Nevermind.", None))
 
@@ -10962,7 +10962,7 @@ label talk_daily_jokes_seen_before_loop:
         for joke in jn_jokes.getShownBeforeJokes():
             joke_options.append((joke.display_name, joke))
 
-        joke_options.sort(key = lambda option: option[0])
+        joke_options.sort(key = lambda option: jn_utils.getSortKey(option[0]))
 
     show natsuki option_wait_holding at jn_left
     call screen scrollable_choice_menu(
@@ -12058,7 +12058,7 @@ label talk_windup_playing_things_out_loud:
 
     if get_topic("talk_using_headphones_carefully").shown_count > 0:
         n 1ccsfll "And I know I said before that shutting yourself away from the world with headphones was a bad idea."
-        $ descriptor = "{i}trying{/i} to be" if Natsuki.isAffectionate(higher=True) else "being kinda"
+        $ descriptor = renpy.translation.translate_string("{i}trying{/i} to be") if Natsuki.isAffectionate(higher=True) else renpy.translation.translate_string("being kinda")
         n 5csrsl "But at least you're still [descriptor] considerate.{w=0.75}{nw}"
         extend 5cnmbol " You know?"
 
@@ -12096,7 +12096,7 @@ label talk_windup_playing_things_out_loud:
 
     if Natsuki.isEnamored(higher=True):
         n 5csrssl "And I {i}seriously{/i} doubt you of all people would do something like that.{w=0.75}{nw}"
-        $ descriptor = "you're still" if Natsuki.isLove(higher=True) else "you are"
+        $ descriptor = renpy.translation.translate_string("you're still") if Natsuki.isLove(higher=True) else renpy.translation.translate_string("you are")
         extend 5csqssl " Even if [descriptor] a big dope sometimes."
 
     elif Natsuki.isAffectionate(higher=True):
@@ -12783,7 +12783,7 @@ label talk_windup_shaving:
     n 3clraj "So...{w=1}{nw}" 
     extend 3ccsaj " I'm just gonna say this."
 
-    $ chosen_descriptor = "babe" if Natsuki.isLove(higher=True) else player
+    $ chosen_descriptor = renpy.translation.translate_string("babe") if Natsuki.isLove(higher=True) else player
     if already_discussed_shaving:
         n 4ulrfl "Like I said before.{w=0.75}{nw}"
         extend 4tnmsl " I don't really care or anything if you shave or not,{w=0.2} [chosen_descriptor].{w=0.75}{nw}"

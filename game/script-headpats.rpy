@@ -428,7 +428,7 @@ screen headpats_ui():
     zorder jn_headpats._PATS_UI_Z_INDEX
 
     # Pat counter
-    text "{0} headpats given".format(persistent._jn_headpats_total_given) size 30 xalign 0.5 ypos 40 text_align 0.5 xysize (None, None) outlines [(3, "#000000aa", 0, 0)] style "categorized_menu_button_text"
+    text renpy.translation.translate_string("{0} headpats given").format(persistent._jn_headpats_total_given) size 30 xalign 0.5 ypos 40 text_align 0.5 xysize (None, None) outlines [(3, "#000000aa", 0, 0)] style "categorized_menu_button_text"
 
     mousearea:
         area (506, 109, 265, 155)

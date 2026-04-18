@@ -35,7 +35,7 @@ label random_music_change:
     if len(available_custom_music) < 2:
         return
 
-    $ track_quip = random.choice([
+    $ track_quip = renpy.substitute(random.choice([
         "Alright!{w=0.2} Time for a different tune!",
         "Okaaay!{w=0.2} Time for another song!",
         "Yeah,{w=0.2} I think I'm about done with this song.",
@@ -44,7 +44,7 @@ label random_music_change:
         "That's about enough of that number!",
         "I wanna listen to something else...",
         "Time to change things up!"
-    ])
+    ]))
     n 3nchbg "[track_quip]{w=2}{nw}"
     show natsuki 4nchsmeme
 
@@ -54,14 +54,14 @@ label random_music_change:
     stop music fadeout 2
     $ jnPause(2)
 
-    $ track_followup = random.choice([
+    $ track_followup = renpy.substitute(random.choice([
         "Now,{w=0.2} let's see...",
         "Now,{w=0.2} what have we got...",
         "Let's see here...",
         "What else have we got...",
         "Aha!{w=0.5} Let's try this one!",
         "Let me see..."
-    ])
+    ]))
     n 2fcssm "[track_followup]{w=2}{nw}"
     show natsuki 4fcssm
 
@@ -73,15 +73,15 @@ label random_music_change:
     $ jnPause(2)
     $ renpy.play(filename=jn_custom_music.getMusicFileRelativePath(file_name=music_title, is_custom=True), channel="music", fadein=2)
     $ jn_custom_music._now_playing = music_title
-    $ renpy.notify("Now playing: {0}".format(jn_custom_music._now_playing.split(".")[0]))
-    $ track_complete = random.choice([
+    $ renpy.notify(renpy.translation.translate_string("Now playing: {0}").format(jn_custom_music._now_playing.split(".")[0]))
+    $ track_complete = renpy.substitute(random.choice([
         "Done~!",
         "All done!",
         "All good!",
         "There we go!",
         "And...{w=1} we're good!",
         "Okie-dokie!{w=0.75} Ehehe."
-    ])
+    ]))
 
     n 2uchbgeme "[track_complete]{w=2}{nw}"
     show natsuki 2fcssm

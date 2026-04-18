@@ -54,7 +54,7 @@ label player_apologies_start:
             (_apologies.prompt, _apologies.label)
             for _apologies in jn_apologies.getAllApologies()
         ]
-        apologies_menu_items.sort()
+        apologies_menu_items.sort(key = lambda option: jn_utils.getSortKey(option[0]))
 
     call screen scrollable_choice_menu(apologies_menu_items, ("Go back", None), 400, "mod_assets/icons/apologies.png")
 

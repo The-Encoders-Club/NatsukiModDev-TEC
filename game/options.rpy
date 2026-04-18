@@ -148,6 +148,12 @@ define config.window_icon = "mod_assets/jnlogo.png"
 ## Custom configs ##############################################################
 
 define config.developer = False
+define config.default_language = "spanish"
+
+## config.default_language it only applies the first time; this also forces it for existing games.
+init 1501 python:
+    renpy.game.preferences.language = "spanish"
+
 define config.console = False
 define config.allow_skipping = False
 define config.skipping = False

@@ -749,7 +749,7 @@ label player_select_topic(is_repeat_topics=False):
             )
 
         # Sort the topics we can pick by prompt for a cleaner appearance
-        _topics.sort(key=lambda topic: topic.prompt)
+        _topics.sort(key=lambda topic: jn_utils.getSortKey(topic.prompt))
 
         # Present the topic options grouped by category to the player
         menu_items = menu_dict(_topics)
@@ -781,7 +781,7 @@ label farewell_menu:
     python:
         # Sort the farewell options by their display name
         available_farewell_options = jn_farewells.getFarewellOptions()
-        available_farewell_options.sort(key = lambda option: option[0])
+        available_farewell_options.sort(key = lambda option: jn_utils.getSortKey(option[0]))
         available_farewell_options.append(("Goodbye.", "farewell_start"))
 
     call screen scrollable_choice_menu(available_farewell_options, ("Go back", None))
@@ -822,7 +822,7 @@ label extras_menu:
                 avaliable_extras_options.append((extras_option.option_name, extras_option.jump_label))
 
         # Sort the extras options by their display name
-        avaliable_extras_options.sort(key = lambda option: option[0])
+        avaliable_extras_options.sort(key = lambda option: jn_utils.getSortKey(option[0]))
 
     call screen scrollable_choice_menu(avaliable_extras_options, ("Nevermind.", None))
 

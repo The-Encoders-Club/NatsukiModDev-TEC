@@ -27,11 +27,11 @@ init python in jn_preferences.random_topic_frequency:
         Gets the descriptor for the random topic frequency, as given by the current frequency.
         """
         return {
-            0: "Never",
-            1: "Rarely",
-            2: "Sometimes",
-            3: "Frequent",
-            4: "Often",
+            0: renpy.translation.translate_string("Never"),
+            1: renpy.translation.translate_string("Rarely"),
+            2: renpy.translation.translate_string("Sometimes"),
+            3: renpy.translation.translate_string("Frequent"),
+            4: renpy.translation.translate_string("Often"),
         }.get(store.persistent.jn_natsuki_random_topic_frequency)
 
     def getRandomTopicCooldown():

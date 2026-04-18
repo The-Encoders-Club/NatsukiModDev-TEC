@@ -344,7 +344,7 @@ label farewell_option_going_out:
 label farewell_option_work:
     if jn_get_current_hour() >= 20 or jn_get_current_hour() <= 4:
         n 1knmaj "H-{w=0.1}huh?{w=0.2} You're going to work now?"
-        $ time_concern = "late" if jn_get_current_hour() >= 20 else "early"
+        $ time_concern = renpy.translation.translate_string("late") if jn_get_current_hour() >= 20 else renpy.translation.translate_string("early")
         n 4kllajsbr "But...{w=0.5}{nw}" 
         extend 4knmgssbr " it's super [time_concern] though,{w=0.1} [player]..."
         n 1kllsll "..."
@@ -459,7 +459,7 @@ label farewell_option_school:
         extend 2fslsr " And I thought my school experience was bad enough."
         n 2kcspu "Just...{w=0.5}{nw}"
         extend 4knmpu " take care getting there,{w=0.1} alright?"
-        $ time_concern = "late" if jn_get_current_hour() >= 20 else "early"
+        $ time_concern = renpy.translation.translate_string("late") if jn_get_current_hour() >= 20 else renpy.translation.translate_string("early")
         extend 1fllsrsbl " It's really [time_concern],{w=0.1} after all."
         n 4kllss "Study hard,{w=0.1} [player]!"
 

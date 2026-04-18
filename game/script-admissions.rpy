@@ -48,7 +48,7 @@ label player_admissions_start:
             (_admission.prompt, _admission.label)
             for _admission in jn_admissions.getAllAdmissions()
         ]
-        admission_menu_items.sort()
+        admission_menu_items.sort(key = lambda option: jn_utils.getSortKey(option[0]))
 
     call screen scrollable_choice_menu(admission_menu_items, ("Go back", None), 400, "mod_assets/icons/admissions.png")
 

@@ -445,13 +445,13 @@ screen poem_view(poem, pre_click_afm):
         ypos 100
         xpos 360
         has vbox
-        text "[poem.display_name]" style "poem_title" text_align 0.5
+        text "[poem.display_name!t]" style "poem_title" text_align 0.5
         null height 50
         hbox:
             xsize 600
             box_wrap True
             null height 60
-            text "[poem.poem]" style "poem_text" size poem.font_size text_align poem.text_align
+            text "[poem.poem!t]" style "poem_text" size poem.font_size text_align poem.text_align
             null height 50
 
     vbar value YScrollValue(viewport="poem_viewport") style "poem_vbar"

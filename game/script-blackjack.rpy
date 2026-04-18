@@ -966,7 +966,7 @@ screen blackjack_ui():
             spacing 10
             text "[player]: {0}".format(persistent._jn_blackjack_player_wins) style "blackjack_note_text"
             text "[n_name]: {0}".format(persistent._jn_blackjack_natsuki_wins) style "blackjack_note_text"
-            text "Turn: {0}".format(jn_blackjack._getCurrentTurnLabel()) style "blackjack_note_text"
+            text renpy.translation.translate_string("Turn: {0}").format(renpy.translation.translate_string(jn_blackjack._getCurrentTurnLabel())) style "blackjack_note_text"
 
         null height 120
 

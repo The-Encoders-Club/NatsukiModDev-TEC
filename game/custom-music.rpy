@@ -346,7 +346,7 @@ label music_menu:
 
         $ jn_custom_music.hideMusicPlayer()
         $ jn_custom_music._now_playing = music_title
-        $ renpy.notify("Now playing: {0}".format(jn_custom_music._now_playing.split(".")[0]))
+        $ renpy.notify(renpy.translation.translate_string("Now playing: {0}").format(jn_custom_music._now_playing.split(".")[0]))
 
     elif _return.option_type == jn_custom_music.JNMusicOptionTypes.location:
         $ music_quip = renpy.substitute(random.choice([
@@ -406,7 +406,7 @@ label music_menu:
 
         $ jn_custom_music.hideMusicPlayer()
         $ jn_custom_music._now_playing = _return.display_prompt
-        $ renpy.notify("Now playing: {0}".format(_return.display_prompt))
+        $ renpy.notify(renpy.translation.translate_string("Now playing: {0}").format(_return.display_prompt))
 
     $ jn_custom_music._last_music_option = _return.display_prompt
     $ Natsuki.resetLastTopicCall()
