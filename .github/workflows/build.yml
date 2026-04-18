@@ -1,0 +1,240 @@
+name: build
+
+# Manual: type what to build (pc, android, or both separated by a comma).
+# PC is built from the branch chosen in "Use workflow from", Android always from the android branch
+on:
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: 'What to build: pc, android or pc,android'
+        required: true
+        default: 'pc,android'
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  RENPY_SDK_URL: https://www.renpy.org/dl/6.99.12.4/renpy-6.99.12.4-sdk.tar.bz2
+  DDLC_URL: https://pub-2e76ec94660346a093b04915a19b07c8.r2.dev/ddlc-win.zip
+  DDLC_SHA256: 2a3dd7969a06729a32ace0a6ece5f2327e29bdf460b8b39e6a8b0875e545632e
+  GRADLE_VERSION: '9.1.0'
+  SDL_AUDIODRIVER: dummy
+
+jobs:
+  setup:
+    name: Read the requested targets
+    runs-on: ubuntu-22.04
+    outputs:
+      pc: ${{ steps.parse.outputs.pc }}
+      android: ${{ steps.parse.outputs.android }}
+    steps:
+      - id: parse
+        env:
+          TARGETS: ${{ inputs.targets }}
+        run: |
+          pc=false
+          android=false
+          for t in $(echo "$TARGETS" | tr '[:upper:],' '[:lower:] '); do
+            case "$t" in
+              pc) pc=true ;;
+              android) android=true ;;
+              *) echo "::error::Unknown target '$t'. Type pc, android or pc,android"; exit 1 ;;
+            esac
+          done
+          if [ "$pc" = false ] && [ "$android" = false ]; then
+            echo "::error::Type pc, android or pc,android"
+            exit 1
+          fi
+          echo "pc=$pc" >> "$GITHUB_OUTPUT"
+          echo "android=$android" >> "$GITHUB_OUTPUT"
+
+  pc:
+    name: PC (full package and Spanish patch)
+    needs: setup
+    if: needs.setup.outputs.pc == 'true'
+    runs-on: ubuntu-22.04
+    env:
+      SDL_VIDEODRIVER: dummy
+    steps:
+      - name: Checkout the mod
+        uses: actions/checkout@v4
+        with:
+          path: mod
+
+      - name: Download the Ren'Py 6.99.12.4 SDK
+        run: |
+          mkdir sdk
+          curl -fsSL "$RENPY_SDK_URL" | tar xj -C sdk --strip-components=1
+
+      - name: Copy the DDLC archives
+        run: |
+          curl -fsSL -o ddlc.zip "$DDLC_URL"
+          echo "$DDLC_SHA256  ddlc.zip" | sha256sum -c -
+          unzip -q -j ddlc.zip '*/game/*.rpa' -d mod/game
+
+      - name: Compile and package
+        run: |
+          project="$GITHUB_WORKSPACE/mod"
+          cd sdk
+          # A compile from scratch fails once; the second one finishes it
+          ./renpy.sh "$project" compile || ./renpy.sh "$project" compile
+          ./renpy.sh launcher distribute "$project" --package Mod --destination "$GITHUB_WORKSPACE/dists"
+
+      - name: Check the packages and build the Spanish patch
+        run: |
+          cd dists
+          zip=$(ls *-Mod.zip)
+          name=${zip%-Mod.zip}
+          version=${name##*-}
+          test -s "$zip" || { echo "::error::Missing $zip"; exit 1; }
+
+          mkdir ../unzipped
+          unzip -q "$zip" -d ../unzipped
+          game=$(find ../unzipped -type d -name game | awk '{ print length, $0 }' | sort -n | head -n 1 | cut -d' ' -f2-)
+
+          # The scripts of the original game belong to Team Salvato: they can't go into the patch
+          for s in cgs console effects glitchtext poems poems_special script-poemgame transforms; do
+            test ! -e "$game/$s.rpyc" || { echo "::error::$s.rpyc of the original game ended up in the package"; exit 1; }
+          done
+
+          test -d "$game/tl/spanish" || { echo "::error::There is no game/tl/spanish in this branch"; exit 1; }
+
+          mkdir -p ../staging/game/tl ../out/full ../out/patch
+          cp "$game"/*.rpyc ../staging/game/
+          cp -r "$game/tl/spanish" ../staging/game/tl/
+          (cd ../staging && zip -qr "../out/patch/Jn-ES-$version.zip" game)
+
+          cp "$zip" ../out/full/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pc-full
+          path: out/full/
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pc-spanish-patch
+          path: out/patch/
+          if-no-files-found: error
+
+  android:
+    name: Android (APK)
+    needs: setup
+    if: needs.setup.outputs.android == 'true'
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout the mod
+        uses: actions/checkout@v4
+        with:
+          ref: android
+          path: mod
+
+      - name: Checkout the engine (RenpyBuild)
+        uses: actions/checkout@v4
+        with:
+          repository: The-Encoders-Club/RenpyBuild
+          ref: natsuki
+          path: engine
+
+      # The natsuki branch doesn't carry the Python library of the APK: take it from the mas branch
+      - name: Checkout the Python library of the engine
+        uses: actions/checkout@v4
+        with:
+          repository: The-Encoders-Club/RenpyBuild
+          ref: mas
+          path: engine-stdlib
+          sparse-checkout: rapt/stdlib
+
+      # The icons of the APK are drawn with pygame, which needs a display: the SDK has no dummy video driver
+      - name: Install a virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+
+      - name: Assemble the SDK (official one plus our engine, rapt and launcher)
+        run: |
+          mkdir sdk
+          curl -fsSL "$RENPY_SDK_URL" | tar xj -C sdk --strip-components=1
+
+          rm -rf sdk/renpy sdk/rapt sdk/launcher
+          cp -r engine/renpy engine/rapt engine/launcher sdk/
+          # renpy.py becomes the main.py of the APK
+          cp engine/renpy.py sdk/renpy.py
+
+          # The Python library that goes inside the APK isn't part of the official SDK
+          rm -rf sdk/lib/python2.7
+          cp -r engine-stdlib/rapt/stdlib/python2.7 sdk/lib/
+          test -f sdk/lib/python2.7/os.pyo
+
+      - name: Set up the Android SDK and Gradle
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" > /dev/null
+          echo "$ANDROID_HOME" > sdk/rapt/sdk.txt
+
+          # gradle-wrapper.jar isn't in git
+          mkdir wrapper
+          (cd wrapper && touch settings.gradle && gradle wrapper --gradle-version "$GRADLE_VERSION")
+          cp wrapper/gradle/wrapper/gradle-wrapper.jar sdk/rapt/prototype/gradle/wrapper/
+          chmod +x sdk/rapt/prototype/gradlew
+
+      - name: Prepare the project
+        run: |
+          # Throwaway keys, new on every run: the release key never leaves the maintainer's PC.
+          # "android" is the fixed password rapt expects
+          for name in android bundle; do
+            keytool -genkeypair -keystore "mod/$name.keystore" -alias android -keyalg RSA -keysize 2048 \
+              -validity 30 -dname "CN=throwaway" -storepass android -keypass android
+          done
+
+          curl -fsSL -o ddlc.zip "$DDLC_URL"
+          echo "$DDLC_SHA256  ddlc.zip" | sha256sum -c -
+          unzip -q -j ddlc.zip '*/game/*.rpa' -d mod/game
+
+      - name: Compile the scripts and create script.rpyb
+        run: |
+          project="$GITHUB_WORKSPACE/mod"
+          # A compile from scratch fails once; the second one finishes it
+          (cd sdk && { xvfb-run -a ./renpy.sh "$project" compile || xvfb-run -a ./renpy.sh "$project" compile; })
+          python3 mod/tools/compile_script.py "$project/game"
+          test -s "$project/game/script.rpyb"
+
+      - name: Build the APK
+        run: |
+          project="$GITHUB_WORKSPACE/mod"
+          # From the command line the launcher takes the keys from its current project, the tutorial
+          cp "$project/android.keystore" "$project/bundle.keystore" sdk/tutorial/
+          cd sdk
+          xvfb-run -a ./renpy.sh launcher android_build "$project" assembleRelease --destination "$GITHUB_WORKSPACE/out"
+
+      - name: Check the APK
+        run: |
+          apk=$(ls out/*-Android.apk)
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          "$tools/apksigner" verify --print-certs "$apk"
+          "$tools/aapt" dump badging "$apk" | grep -E "^package|sdkVersion"
+
+          unzip -q "$apk" 'classes*.dex' -d dex
+          grep -aq 'com/tec/justnatsuki/NotificationScheduler' dex/*.dex || { echo "::error::The APK doesn't contain the Just Natsuki Java classes"; exit 1; }
+          if unzip -l "$apk" | grep -E '\.(rpa|keystore)$'; then
+            echo "::error::The APK contains files that must not be published"
+            exit 1
+          fi
+          unzip -p "$apk" assets/private.mp3 | tar tz | grep -q 'lib/python2.7/os.pyo'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          # Signed with a throwaway key: sign it with the release key before giving it to anyone
+          name: android-apk-to-sign
+          path: out/*-Android.apk
+          if-no-files-found: error
